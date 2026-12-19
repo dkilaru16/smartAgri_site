@@ -1,0 +1,8 @@
+.artwrap{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit}
+.artwrap>.art{position:absolute;left:0;top:-60px;width:100%;height:calc(100% + 120px);object-fit:cover;will-change:transform}
+.rise{display:block;overflow:hidden;padding-bottom:.08em}
+.rise>*{display:block;will-change:transform}
+/* real app screens */
+.screen{background:#fff}
+.sc.sc-shot{padding:44px 0 0;display:block}
+.shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;user-select:none}

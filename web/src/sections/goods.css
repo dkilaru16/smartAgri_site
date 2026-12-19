@@ -1,0 +1,135 @@
+/* goods: owned by one agent. Loaded after styles.css, so rules here win. */
+
+/* masked rise: the heading itself carries a little air (in its own em) so Devanagari matras above the
+   headline and descenders below it are never cut by the mask edge */
+.g-rise h2{padding-block:.1em .12em}
+
+/* ================= Export ================= */
+.g-xtrack{position:relative}
+.g-xart{position:absolute;inset:0;z-index:-2;overflow:hidden;border-radius:inherit}
+.g-xart img{position:absolute;left:0;top:-72px;width:100%;height:calc(100% + 144px);object-fit:cover;transform-origin:50% 50%;will-change:transform}
+.wcard.g-xcard{position:relative;width:100%;will-change:transform}
+.g-xhead .eye{margin-bottom:12px}
+.g-xcard .xend{margin-top:24px}
+
+/* steps: badge, connector, text */
+.xsteps.g-xsteps{gap:14px}
+.xsteps.g-xsteps li{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px;align-items:start}
+.xsteps.g-xsteps li::before{content:none;display:none}
+.g-xn{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fde4e8;color:var(--brand2);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.g-xn em,.g-xfill em{font-style:normal;line-height:1}
+.g-xfill{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#d4183f,#a90f33);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px rgba(169,15,51,.7);will-change:transform,opacity}
+.g-xseg{position:absolute;left:16px;top:38px;bottom:-10px;width:2px;border-radius:2px;background:#f6dbe1;overflow:hidden}
+.g-xseg i{display:block;width:100%;height:100%;background:var(--brand2);transform-origin:50% 0;will-change:transform}
+.g-xt{padding-top:5px;will-change:transform,opacity}
+.g-xt b{display:block;font-size:17px;line-height:1.3;color:#1d1d1f}
+.g-xt span{display:block;margin-top:3px;line-height:1.5}
+
+/* pinned on roomy desktops: the painted frame holds the screen while the steps light up.
+   Query must match PIN_Q in goods.jsx. */
+@media (min-width:1024px) and (min-height:720px){
+  .g-xtrack{height:250svh}
+  .pframe.tall.g-xframe{position:sticky;top:12px;height:calc(100svh - 24px);min-height:0;padding:32px clamp(32px,5vw,80px)}
+  .wcard.g-xcard{max-width:min(980px,100%);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    grid-template-areas:"head steps" "foot steps";grid-template-rows:auto 1fr;column-gap:clamp(32px,4vw,60px);align-items:start;padding:clamp(30px,3vw,44px)}
+  .g-xhead{grid-area:head}
+  .g-xcard .xsteps{grid-area:steps;margin:0;gap:12px}
+  .g-xcard .xsteps .g-xseg{bottom:-8px}
+  .g-xfoot{grid-area:foot;align-self:end}
+  .g-xcard .xend{margin-top:22px}
+  .g-xcard .btns{margin-top:24px}
+}
+@media (max-width:600px){
+  .wcard.g-xcard{padding:24px 20px 26px;border-radius:22px}
+  .g-xcard h2{font-size:clamp(30px,8.6vw,38px)}
+  .g-xt b{font-size:16px}
+  .g-xcard .btns .btn{width:100%}
+}
+
+/* ================= Products ================= */
+.pcards.g-pcards{position:relative}
+.g-pcard{will-change:transform}
+.g-pcard .pimg{isolation:isolate}
+.g-ppar{position:absolute;left:0;right:0;top:-26px;bottom:-26px;will-change:transform}
+.g-ppar img{display:block}
+.g-pcard .ptag{z-index:1;transform-origin:0 50%;will-change:transform}
+
+/* check list with real tick elements so they can pop in one by one */
+.chk.g-chk li{display:flex;gap:10px;align-items:flex-start}
+.chk.g-chk li::before{content:none;display:none}
+.g-tick{flex:none;display:block;width:18px;height:18px;margin-top:3px;border-radius:50%;
+  background:rgba(0,168,89,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m7 12.5 3 3 7-7' fill='none' stroke='%2300a859' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+
+.g-pbar{display:none}
+
+/* phones and tablets: a horizontal snap carousel that bleeds to the screen edge and keeps the page gutter */
+@media (max-width:960px){
+  .pcards.g-pcards{display:flex;gap:14px;max-width:none;margin:40px calc(-1 * max(5vw,20px)) 0;
+    padding:14px 0 34px max(5vw,20px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pcards.g-pcards::-webkit-scrollbar{display:none}
+  /* trailing gutter as an item: inline-end padding of scrollers is ignored by some engines */
+  .pcards.g-pcards::after{content:"";flex:0 0 calc(max(5vw,20px) - 14px)}
+  .g-pcards>.pcard{flex:0 0 min(calc(100% - 44px),400px);scroll-snap-align:start}
+  .g-pbar{display:block;width:72px;height:3px;margin:2px auto 0;border-radius:3px;background:rgba(143,18,48,.14);overflow:hidden}
+  .g-pbar i{display:block;width:100%;height:100%;background:var(--brand2);transform-origin:0 50%}
+}
+@media (max-width:600px){
+  .g-pcards .pbody{padding:20px 20px 22px}
+  .g-pcards .pbody h3{font-size:clamp(22px,6.4vw,26px)}
+}
+@media (max-width:960px),(pointer:coarse){.g-pcards .pbody .btn{min-height:44px}}
+
+/* ================= Book ================= */
+.g-c3d{transform-style:preserve-3d;will-change:transform}
+.g-toc li{will-change:transform,opacity}
+@media (hover:hover) and (pointer:fine){.g-cov{cursor:grab}}
+@media (max-width:960px){
+  .book.g-book{gap:28px}
+  .g-cov{padding:28px 0 12px}
+}
+@media (max-width:600px){
+  .g-cov .cover{width:min(250px,64vw);padding:30px 22px 24px 32px}
+  .g-cov .cover .ttl2 b{font-size:clamp(24px,7vw,28px)}
+  .g-book .toc li{font-size:16px;padding:14px 0}
+}
+
+/* ================= Glance: painted cards with live windows onto real app screens ================= */
+.g-gl{padding:clamp(70px,11svh,130px) 0 clamp(40px,7svh,90px)}
+.g-gl .eye{margin-bottom:10px}
+.g-gl-h{font-size:clamp(34px,4.4vw,60px)}
+.g-gl-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  gap:clamp(14px,1.6vw,22px);align-items:center;max-width:1120px;margin:clamp(28px,4svh,48px) auto 0}
+.g-gl-card{position:relative;height:clamp(400px,60svh,600px)}
+.g-gl-card.g-gl-c1{height:clamp(448px,67svh,672px);z-index:1}
+.g-gl-in{position:absolute;inset:0;border-radius:28px;overflow:hidden;isolation:isolate;background:#2b1c16;
+  box-shadow:0 1px 2px rgba(0,0,0,.05),0 30px 60px -36px rgba(40,10,10,.5);will-change:transform}
+.g-gl-c1 .g-gl-in{box-shadow:0 1px 2px rgba(0,0,0,.05),0 44px 80px -36px rgba(40,10,10,.6)}
+.g-gl-art{position:absolute;left:0;right:0;top:-34px;bottom:-34px;z-index:-2}
+.g-gl-art img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
+.g-gl-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(14,8,8,.5) 64%,rgba(10,6,6,.93) 100%)}
+.g-gl-win{position:absolute;left:11%;width:78%;top:7%;height:56%;border-radius:22px;overflow:hidden;isolation:isolate;background:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.55),0 24px 50px -18px rgba(20,8,8,.6);will-change:transform}
+.g-gl-scr{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.g-gl-win .shot{height:auto}
+.g-gl-alt{position:absolute;left:0;top:0;width:100%;will-change:opacity}
+.g-gl-cap{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(18px,2vw,28px) clamp(20px,2.4vw,30px);color:#fff}
+.g-gl-cap h3{margin:0;color:#fff;font-size:clamp(22px,2vw,30px);font-weight:800;line-height:1.15;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.g-gl-cap p{margin:8px 0 0;font-size:15px;line-height:1.45;color:rgba(255,255,255,.84);max-width:30ch}
+@media (min-width:900px){.g-pbar.g-gl-bar{display:none}}
+
+/* below 900px: snap carousel, middle (larger) card first */
+@media (max-width:899px){
+  .g-gl-row{display:flex;gap:14px;max-width:none;margin:32px calc(-1 * max(5vw,20px)) 0;
+    padding:14px 0 34px max(5vw,20px);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .g-gl-row::-webkit-scrollbar{display:none}
+  .g-gl-row::after{content:"";flex:0 0 calc(max(5vw,20px) - 14px)}
+  .g-gl-card,.g-gl-card.g-gl-c1{flex:0 0 min(calc(100% - 56px),360px);height:clamp(420px,70svh,540px);scroll-snap-align:start}
+  .g-gl-c1{order:-1}
+  .g-pbar.g-gl-bar{display:block;width:72px;height:3px;margin:2px auto 0;border-radius:3px;background:rgba(143,18,48,.14);overflow:hidden}
+  .g-gl-bar i{display:block;width:100%;height:100%;background:var(--brand2);transform-origin:0 50%}
+  .g-gl-win{top:6%;height:57%}
+  .g-gl-cap p{font-size:14px}
+}

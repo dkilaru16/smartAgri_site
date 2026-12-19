@@ -1,0 +1,195 @@
+/* top: owned by one agent. Loaded after styles.css, so rules here win. */
+
+/* =================== NAV: floating glass pills, hides on scroll down =================== */
+.t-nav{will-change:transform}
+.t-nav .wrap{position:relative;z-index:2;height:76px;max-width:none;padding:0 clamp(10px,2vw,28px);gap:8px}
+
+/* every control is a 50px glass capsule with a >=44px tap area inside */
+.t-nav .logo{height:50px;padding:0 6px;border-radius:14px;flex:none;background:none!important;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.t-nav .logo img{height:40px;width:auto;transition:filter .35s cubic-bezier(.23,1,.32,1)}
+.t-nav.on-art .logo img{filter:brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0,0,0,.35))}
+
+.t-nav .links{flex:0 1 auto;margin-left:auto;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:0 4px 18px -10px rgba(0,0,0,.3)}
+.t-nav .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;background:transparent;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;color:#3a3a3c;font-size:14px;font-weight:600;transition:color 200ms ease}
+.t-nav .links a.on{background:transparent;color:var(--brand)}
+.t-nav .links .t-lt{position:relative;z-index:1}
+.t-nav .pill{display:block;position:absolute;inset:0;z-index:0;border-radius:999px;background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 16px -8px rgba(143,18,48,.35)}
+@media (hover:hover) and (pointer:fine){.t-nav .links a:hover{color:var(--brand)}}
+
+.t-nav .lang{padding:3px;flex:none}
+.t-nav .lang button{min-height:44px;min-width:44px;padding:0 14px;font-size:14px}
+.t-nav .lpill{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px -6px rgba(0,0,0,.25)}
+
+.t-nav .cta{min-height:50px;padding:0 20px;font-size:15px;flex:none}
+
+/* menu button: only below the desktop breakpoint */
+.t-menu{display:none;align-items:center;gap:9px;height:50px;padding:0 18px 0 16px;border:0;border-radius:999px;cursor:pointer;flex:none;
+  font-size:15px;font-weight:600;color:#1d1d1f;
+  background:rgba(255,255,255,.8);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:0 4px 18px -10px rgba(0,0,0,.3);transition:transform 160ms var(--ease-out),background-color 200ms ease;
+  touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.t-menu:active{transform:scale(.97)}
+.t-menu[aria-expanded="true"]{background:#fff}
+@media (hover:hover) and (pointer:fine){.t-menu:hover{background:#fff}}
+.t-burger{position:relative;display:block;width:18px;height:12px}
+.t-burger i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;
+  transition:transform 250ms var(--ease-out)}
+.t-burger i:first-child{top:1px}
+.t-burger i:last-child{top:9px}
+.t-menu[aria-expanded="true"] .t-burger i:first-child{transform:translateY(4px) rotate(45deg)}
+.t-menu[aria-expanded="true"] .t-burger i:last-child{transform:translateY(-4px) rotate(-45deg)}
+
+/* sheet + scrim (rendered only while open) */
+.t-scrim{position:fixed;left:0;top:0;width:100vw;height:100dvh;z-index:0;pointer-events:auto;
+  background:rgba(28,12,14,.22)}
+.t-sheet{position:absolute;z-index:1;top:72px;left:clamp(8px,2vw,28px);right:clamp(8px,2vw,28px);margin-left:auto;max-width:520px;
+  max-height:calc(100dvh - 88px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;
+  padding:10px;border-radius:28px;transform-origin:85% 0;
+  background:rgba(255,255,255,.84);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 30px 60px -24px rgba(60,16,20,.45)}
+.t-sheet ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.t-sheet li a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:0 16px 0 18px;border-radius:18px;
+  font-family:var(--disp);font-weight:700;font-size:clamp(21px,5.6vw,26px);letter-spacing:-.02em;color:#1d1d1f;
+  transition:background-color 200ms ease,color 200ms ease}
+html:lang(mr) .t-sheet li a{letter-spacing:0;line-height:1.3}
+.t-sheet li a svg{flex:none;color:#a1a1a6;transition:transform 200ms var(--ease-out),color 200ms ease}
+.t-sheet li a.t-on{background:#fff;color:var(--brand)}
+.t-sheet li a.t-on svg{color:var(--brand2)}
+.t-sheet li a:active{background:rgba(255,255,255,.9)}
+@media (hover:hover) and (pointer:fine){
+  .t-sheet li a:hover{background:#fff;color:var(--brand)}
+  .t-sheet li a:hover svg{transform:translateX(3px);color:var(--brand2)}
+}
+.t-sheet .t-sheet-cta{display:flex;width:100%;margin-top:8px;min-height:54px}
+
+@media (max-width:1179.98px){
+  .t-nav .links{display:none}
+  .t-menu{display:inline-flex}
+  .t-nav .lang{margin-left:auto}
+}
+@media (min-width:1180px){.t-scrim,.t-sheet{display:none}}
+/* CTA: back on mid widths (the old rule hid it under 960), off on small phones where the hero has its own */
+@media (min-width:560px) and (max-width:960px){.t-nav .cta{display:inline-flex}}
+@media (max-width:559.98px){.t-nav .cta{display:none}}
+@media (max-width:400px){
+  .t-nav .wrap{gap:6px}
+  .t-nav .logo{padding:0 4px}
+  .t-nav .logo img{height:36px}
+  .t-nav .lang button{padding:0 11px}
+  .t-menu{padding:0 14px 0 13px;gap:8px}
+}
+
+/* =================== HERO =================== */
+/* Opening sequence (all CSS keyframes, so it is in its start state from first paint with no JS, and still
+   ends in the final hero if JS never runs). Every intro animation is named t-i-* and uses fill-mode
+   `backwards`: the start state holds during the delay, and once done the element falls back to its normal
+   styles (so :active scales and motion's inline scroll styles are never overridden by a finished animation).
+   Timeline (s):  0 tile + rings   .30 tile grows (1.15, EASE) and rings scale out   .42 words rise (stagger 50ms)
+                  1.00 lede   1.10 CTA capsule   1.30 scroll cue   1.30-1.54 nav pills drop   ~1.9-2.0 done */
+.t-hero{--t-r:28px;--t-tw:100px;--t-th:80px;--t-e:cubic-bezier(.23,1,.32,1);
+  padding-bottom:96px;will-change:transform;transform-origin:50% 40%}
+
+/* the painted frame: this layer IS the frame (painting + shade), clipped from a centred tile to full size */
+.t-clip{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden;border-radius:inherit;isolation:isolate;
+  animation:t-i-frame 1.15s var(--t-e) .3s backwards}
+@keyframes t-i-frame{
+  from{clip-path:inset(calc(50% - var(--t-th)) calc(50% - var(--t-tw)) round var(--t-r))}
+  to{clip-path:inset(0 0 0 0 round var(--t-r))}}
+.t-art{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden;transform-origin:50% 60%;will-change:transform}
+.t-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 55%;
+  animation:t-i-img 1.9s var(--t-e) backwards}
+@keyframes t-i-img{from{transform:scale(1.16)}to{transform:none}}
+
+/* nested squircle ripple: four pomegranate tints behind the tile, scaling out and fading as the frame grows */
+.t-rings{position:absolute;inset:0;z-index:-3;pointer-events:none}
+.t-rings i{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  border-radius:var(--rr);background:rgba(196,20,60,var(--a));opacity:0;transform:rotate(var(--rot));
+  animation:t-i-ring .95s var(--t-e) var(--d) backwards}
+.t-rings i:nth-child(1){--w:690px;--h:600px;--rr:120px;--a:.06;--rot:6deg;--d:.48s}
+.t-rings i:nth-child(2){--w:540px;--h:460px;--rr:96px;--a:.09;--rot:-7deg;--d:.42s}
+.t-rings i:nth-child(3){--w:410px;--h:340px;--rr:72px;--a:.12;--rot:4deg;--d:.36s}
+.t-rings i:nth-child(4){--w:290px;--h:240px;--rr:50px;--a:.16;--rot:-5deg;--d:.3s}
+@keyframes t-i-ring{
+  from{opacity:1;transform:rotate(var(--rot)) scale(1)}
+  to{opacity:0;transform:rotate(calc(var(--rot) * -.6)) scale(2.3)}}
+
+.t-copy{will-change:transform}
+
+/* masked word reveal: each word slides up from behind its own clip edge.
+   The mask is padded generously (Devanagari matras sit well above and below the line box) and the padding is
+   cancelled with negative margins so line spacing is unchanged. vertical-align:top keeps the clipped box from
+   shifting the baseline (an overflow:hidden inline-block takes its baseline from the bottom edge). */
+.t-hero h1{text-shadow:0 2px 30px rgba(40,10,10,.38),0 1px 3px rgba(40,10,10,.22)}
+.t-hero h1 .t-line{display:block}
+.t-hero h1 .t-w{display:inline-block;vertical-align:top;overflow:hidden;padding:.2em .06em .28em;margin:-.2em -.03em -.28em}
+.t-hero h1 .t-w>span{display:inline-block;animation:t-i-word .7s var(--t-e) backwards;animation-delay:calc(.42s + var(--i) * 50ms)}
+.t-hero.t-done h1 .t-w>span{animation-delay:calc(var(--i) * 45ms)} /* language switch: replay without the intro wait */
+@keyframes t-i-word{from{transform:translateY(165%)}to{transform:none}}
+html:lang(mr) .t-hero h1 .t-w{padding:.26em .07em .32em;margin:-.26em -.04em -.32em}
+.t-hero h1 .t-l2{margin-top:.04em}
+.t-hero h1 .t-l2 span{color:#ffe3e8}
+
+.t-hero .t-lede{text-wrap:balance;animation:t-i-up .6s var(--t-e) 1s backwards}
+@keyframes t-i-up{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.t-hero .t-pillbar{animation:t-i-pill .6s var(--t-e) 1.1s backwards}
+@keyframes t-i-pill{
+  from{clip-path:inset(0 50% 0 50% round 28px);transform:translateY(12px)}
+  to{clip-path:inset(0 0 0 0 round 28px);transform:none}}
+
+/* scroll cue: a thin track with a bead that drips down; decorative. Outer element carries motion's scroll fade,
+   the track carries the CSS intro, so the two never fight over opacity. */
+.t-cue{position:absolute;left:50%;bottom:26px;width:2px;height:46px;margin-left:-1px;pointer-events:none}
+.t-cue>span{position:absolute;inset:0;border-radius:2px;background:rgba(255,255,255,.34);overflow:hidden;
+  animation:t-i-fade .5s var(--t-e) 1.3s backwards}
+.t-cue i{position:absolute;left:0;top:0;width:100%;height:40%;border-radius:2px;background:#fff;
+  animation:t-cue 1.9s cubic-bezier(.23,1,.32,1) 1.6s infinite both}
+@keyframes t-cue{0%{transform:translateY(-110%)}75%,100%{transform:translateY(260%)}}
+@keyframes t-i-fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* nav pills drop in last */
+.t-nav .wrap>*{animation:t-i-drop .5s var(--ease-out,cubic-bezier(.23,1,.32,1)) backwards;animation-delay:1.3s}
+.t-nav .wrap>:nth-child(2){animation-delay:1.36s}
+.t-nav .wrap>:nth-child(3){animation-delay:1.42s}
+.t-nav .wrap>:nth-child(4){animation-delay:1.48s}
+.t-nav .wrap>:nth-child(5){animation-delay:1.54s}
+@keyframes t-i-drop{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+
+@media (max-width:600px){
+  .t-hero{--t-r:22px;--t-tw:75px;--t-th:95px;padding:104px 16px 92px}
+  .t-rings i:nth-child(1){--w:520px;--h:640px;--rr:110px}
+  .t-rings i:nth-child(2){--w:410px;--h:500px;--rr:88px}
+  .t-rings i:nth-child(3){--w:310px;--h:380px;--rr:66px}
+  .t-rings i:nth-child(4){--w:222px;--h:276px;--rr:46px}
+  .t-hero h1{font-size:clamp(40px,11.4vw,64px)}
+  html:lang(mr) .t-hero h1{font-size:clamp(36px,10.2vw,58px);line-height:1.16}
+  .t-hero .t-lede{font-size:17px;line-height:1.45;margin-top:18px;max-width:30ch}
+  .t-hero .t-pillbar{margin-top:26px;width:100%;max-width:340px}
+  .t-hero .t-pillbar .btn{width:100%}
+  .t-cue{bottom:22px;height:40px}
+}
+@media (max-height:560px) and (orientation:landscape){.t-cue{display:none}}
+
+/* =================== STATEMENT =================== */
+.t-say-sec{position:relative;z-index:1;padding-top:clamp(96px,18svh,220px);padding-bottom:clamp(88px,16svh,200px)}
+.say.t-say{padding:0;margin:0 auto;max-width:22ch;text-align:center;
+  font-size:clamp(28px,5.2vw,70px);font-weight:700;line-height:1.08;letter-spacing:-.032em;color:var(--brand);text-wrap:pretty}
+html:lang(mr) .say.t-say{font-size:clamp(26px,4.5vw,60px);line-height:1.34;letter-spacing:0;max-width:24ch}
+.t-say .t-sw{display:inline-block}
+@media (max-width:600px){
+  .t-say-sec{padding-top:clamp(84px,14svh,140px);padding-bottom:clamp(76px,12svh,120px)}
+  .say.t-say{max-width:none}
+}
+
+/* =================== reduced motion / transparency =================== */
+@media (prefers-reduced-motion:reduce){
+  .t-hero *,.t-nav .wrap>*{animation:none!important}
+  .t-cue i{transform:translateY(75%)}
+  .t-burger i,.t-sheet li a svg{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  .t-nav .links,.t-menu,.t-sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
+}

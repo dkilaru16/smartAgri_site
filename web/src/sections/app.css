@@ -1,0 +1,178 @@
+/* app: owned by one agent. Loaded after styles.css, so rules here win.
+   Every class is prefixed a-; the legacy .sticky/.feat/.chip/.glasscard/.ptabs rules are not used here. */
+
+/* ================= INTRO ================= */
+.a-intro{padding:clamp(72px,12svh,140px) 0 clamp(20px,3svh,40px)}
+.a-intro .wrap{margin-bottom:clamp(36px,6svh,60px)}
+/* Masked rise with room for Devanagari: the moving child carries the padding, so matras above
+   and vowel signs below sit inside the clip, and the -105% start still hides it fully. */
+.a-intro .rise{padding:0;margin:-.14em 0}
+.a-intro .rise>*{padding:.14em 0}
+.a-intro .a-eye{margin:-.14em 0 calc(14px - .14em)}
+.a-intro .a-h{display:block;margin:0;line-height:1.02;letter-spacing:-.04em;color:var(--brand);text-wrap:balance}
+html:lang(mr) .a-intro .a-h{line-height:1.16;letter-spacing:-.01em}
+.a-intro .a-lede{margin:calc(22px - .14em) 0 -.14em}
+.a-intro .lede{margin:0;max-width:36ch}
+
+.a-frame{--a-r:28px;position:relative;height:min(82svh,800px);margin:0 12px;border-radius:var(--a-r);overflow:hidden;isolation:isolate;background:#e7e0d6}
+/* painting is taller than the frame and over-scaled, so parallax never shows an edge */
+.a-art{position:absolute;left:0;top:-15%;width:100%;height:130%;max-width:none;object-fit:cover;object-position:50% 50%;z-index:-2;will-change:transform;pointer-events:none;user-select:none}
+.a-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(30,14,14,.18),rgba(30,14,14,0) 48%)}
+.a-chips{position:absolute;inset:0;pointer-events:none}
+.a-chipwrap{position:absolute;will-change:transform}
+.a-chipwrap.a-c1{left:7%;top:14%}
+.a-chipwrap.a-c2{left:19%;top:41%}
+.a-chipwrap.a-c3{left:6%;bottom:13%}
+.a-dusk{position:absolute;inset:0;z-index:-1;display:block;pointer-events:none;background:linear-gradient(180deg,rgba(18,12,10,.12),rgba(18,12,10,.42));will-change:opacity}
+.a-bob{will-change:transform}
+/* notification pill: white by default; a white layer fades out over a static frosted base as the painting darkens */
+.a-chip{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;min-width:236px;padding:9px 24px 9px 9px;border-radius:999px;
+  background:rgba(255,255,255,.4);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 1px 2px rgba(40,20,10,.06),0 20px 44px -18px rgba(40,20,10,.42);color:#1d1d1f;white-space:nowrap}
+.a-pillwhite{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;display:block}
+.a-chip .a-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}
+.a-pilltext{display:block;min-width:0}
+.a-chip b{display:block;font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.01em}
+.a-chip small{display:block;color:#6e6e73;font-size:13px;line-height:1.4}
+
+/* ================= STORY: pinned scene ================= */
+.a-story{position:relative;height:500svh}
+.a-pin{position:sticky;top:0;height:100svh;padding:12px}
+.a-scene{--a-r:28px;--a-tx:72%;--a-ty:50%;position:relative;height:100%;border-radius:var(--a-r);overflow:hidden;isolation:isolate;background:#efe6dc}
+.a-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* blur is static (never animated); only the transform moves */
+.a-bgimg{position:absolute;left:-8%;top:-8%;width:116%;height:116%;max-width:none;object-fit:cover;filter:blur(18px) saturate(115%);will-change:transform;user-select:none}
+.a-tint{position:absolute;inset:0;display:block;will-change:opacity}
+.a-wash{position:absolute;inset:0;display:block;background:linear-gradient(90deg,rgba(248,243,233,.66),rgba(248,243,233,.26) 72%)}
+
+.a-grid{position:relative;z-index:1;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,4vw,64px);
+  max-width:1180px;margin:0 auto;padding:84px max(4vw,24px) 104px}
+.a-cardwrap{min-width:0;will-change:transform}
+.a-card{padding:clamp(26px,3vw,44px);border-radius:28px;background:rgba(255,255,255,.62);
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 30px 60px -30px rgba(80,20,20,.35)}
+
+/* rolling step number */
+.a-num{display:flex;align-items:baseline;gap:10px;margin-bottom:clamp(12px,2svh,22px);font-family:var(--disp);font-variant-numeric:tabular-nums;color:var(--brand2)}
+.a-digits{display:inline-grid;overflow:hidden;font-size:clamp(44px,4.4vw,68px);font-weight:800;line-height:1;letter-spacing:-.04em;padding:.06em .02em}
+.a-digits>*{grid-area:1/1;display:block}
+.a-dghost{visibility:hidden}
+.a-of{font-size:15px;font-weight:700;letter-spacing:0;color:rgba(29,29,31,.42)}
+
+/* step text: ghosts size the box to the tallest step, live copy and exiting copy stack on top */
+.a-feats{display:grid;align-items:start}
+.a-feats>*{grid-area:1/1}
+.a-ghost{visibility:hidden;pointer-events:none}
+.a-card .a-fh{margin:0;font-family:var(--disp);font-optical-sizing:auto;font-weight:800;font-size:clamp(34px,3.9vw,58px);line-height:1.02;letter-spacing:-.035em;color:var(--brand);text-wrap:balance}
+html:lang(mr) .a-card .a-fh{font-size:clamp(30px,3.4vw,50px);line-height:1.2;letter-spacing:-.01em}
+.a-card .a-fp{margin:18px 0 0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#3a3a3c;max-width:34ch}
+html:lang(mr) .a-card .a-fp{line-height:1.65}
+
+.a-dev{height:min(calc(100svh - 220px),720px);min-height:0;will-change:transform}
+.a-drift{height:100%;will-change:transform}
+/* our screen layer, in Device's 300x640 space: over the screen rect (11px bezel), below Device's status bar */
+.a-screen{position:absolute;left:11px;top:11px;width:278px;height:618px;border-radius:46px;overflow:hidden;z-index:2;pointer-events:none}
+.a-view{position:absolute;inset:44px 0 0;overflow:hidden;background:#f3efe6}
+.a-pane{position:absolute;inset:0;background:#f3efe6;will-change:transform,opacity}
+.a-pane .shot{width:100%;height:100%}
+.a-sheen{position:absolute;inset:0;display:block;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(255,255,255,.05) 100%)}
+.a-screen .homebar{z-index:3}
+/* Device's .slot is a grid whose implicit row grows to the 640px .scaler, so when the slot is shorter than 640
+   the scaler lands top-aligned and its scale() (about its own centre) paints it far too low.
+   Pin the scaler to the slot's centre instead: Device's own ResizeObserver scale, min(w/300, h/640),
+   then paints the phone exactly inside the slot whatever height the card leaves. */
+.a-dev .slot{display:block}
+.a-dev .scaler{position:absolute;left:50%;top:50%;margin:-320px 0 0 -150px}
+
+/* progress tabs */
+.a-tabs{position:absolute;z-index:2;left:0;right:0;bottom:0;max-width:1180px;margin:0 auto;padding:0 max(4vw,24px) 16px}
+.a-tabcap{display:none}
+.a-tablist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.a-tab{position:relative;appearance:none;-webkit-appearance:none;background:none;border:0;border-radius:8px;cursor:pointer;text-align:left;min-height:48px;padding:8px 0;
+  color:rgba(29,29,31,.55);font:inherit;font-weight:600;font-size:14px;line-height:1.5;transition:color 200ms ease;-webkit-tap-highlight-color:transparent}
+.a-tab.on{color:#1d1d1f}
+.a-tab:focus-visible{outline:2px solid var(--brand2);outline-offset:3px}
+.a-tablabel{display:block;white-space:nowrap}
+.a-bar{display:block;height:3px;border-radius:3px;background:rgba(29,29,31,.14);margin-top:8px;overflow:hidden}
+.a-bar b{display:block;height:100%;background:var(--brand2);transform-origin:0 50%;will-change:transform}
+@media (hover:hover) and (pointer:fine){.a-tab:hover{color:#1d1d1f}}
+
+/* keep the tabs clear of the floating WhatsApp button (58px at 22px inset) */
+@media(max-width:1300px){.a-tabs{padding-right:max(4vw,100px)}}
+
+/* short laptop screens: keep the card inside the scene */
+@media(min-width:961px) and (max-height:780px){
+  .a-grid{padding-top:80px;padding-bottom:92px}
+  .a-card{padding:26px 30px}
+  .a-digits{font-size:44px}
+  .a-card .a-fh{font-size:clamp(30px,3vw,44px)}
+  html:lang(mr) .a-card .a-fh{font-size:clamp(28px,2.8vw,40px)}
+  .a-card .a-fp{font-size:17px;margin-top:12px}
+}
+
+/* ================= PHONES & TABLETS =================
+   Budget inside 100svh (360x640 / 390x844):
+   pin padding 8+8 -> scene 624 / 828
+   grid top padding 70 (clears the 72px nav: card starts at 78px)
+   grid bottom padding 98 = tabs 21 + bars 44 + caption 20 + 13 gap
+   content 456 / 660 = card + 12 gap + phone
+   card = 30 pad + 40 number + heading (2 lines max, about 54-58) + paragraph (2 lines + 8, about 56; hidden under 700px tall)
+   -> phone about 320px tall at 640 and about 460px at 844.
+   Tabs end 92px from the scene's right edge (100px from the viewport edge), clear of WhatsApp (80px). */
+@media(max-width:960px){
+  .a-intro .wrap{margin-bottom:32px}
+  .a-chipwrap.a-c1{left:5%;top:10%}.a-chipwrap.a-c2{left:9%;top:36%}.a-chipwrap.a-c3{left:5%;bottom:9%}
+
+  .a-story{height:380svh}
+  .a-pin{padding:8px}
+  .a-scene{--a-r:22px;--a-tx:50%;--a-ty:72%}
+  .a-bgimg{filter:blur(12px) saturate(115%)}
+  .a-wash{background:linear-gradient(180deg,rgba(248,243,233,.66),rgba(248,243,233,.26) 60%)}
+  .a-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch;gap:12px;padding:70px 12px 98px}
+  .a-card{padding:14px 18px 16px;border-radius:22px}
+  .a-num{margin-bottom:6px;gap:8px}
+  .a-digits{font-size:30px}
+  .a-of{font-size:13px}
+  .a-card .a-fh{font-size:clamp(23px,6.2vw,34px);line-height:1.06}
+  html:lang(mr) .a-card .a-fh{font-size:clamp(22px,5.9vw,32px);line-height:1.22}
+  .a-card .a-fp{margin-top:8px;font-size:14.5px;line-height:1.45;max-width:none;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+  html:lang(mr) .a-card .a-fp{line-height:1.6}
+  .a-dev{height:100%}
+  .a-drift{padding-top:8px}
+
+  .a-tabs{padding:0 92px 21px 12px}
+  .a-tabcap{display:grid;height:20px;font-size:13px;font-weight:700;line-height:20px;color:#1d1d1f}
+  .a-tabcap>*{grid-area:1/1;display:block;white-space:nowrap}
+  .a-tablist{gap:4px}
+  .a-tab{min-height:44px;padding:0;display:grid;align-items:center}
+  .a-tablabel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .a-bar{margin:0;height:4px}
+}
+/* short phones: drop the paragraph so the phone keeps a readable size */
+@media(max-width:960px) and (max-height:720px){
+  .a-card .a-fp{display:none}
+}
+/* phones held sideways: side by side again */
+@media(max-width:960px) and (max-height:520px) and (orientation:landscape){
+  .a-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:none;align-items:center;padding:64px 16px 70px}
+  .a-tabcap{display:none}
+}
+@media(max-width:600px){
+  .a-frame{--a-r:22px;margin:0 8px;height:min(66svh,560px)}
+  .a-art{object-position:64% 50%}
+  /* at most two chips, stacked bottom-left inside the frame */
+  .a-chips{inset:auto 12px 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  /* two pills, stacked bottom-left over the orchard; right edge stays left of the WhatsApp button (viewport x - 80px) */
+  .a-chipwrap{position:static;max-width:calc(100vw - 124px)}
+  .a-chipwrap.a-c2{margin-left:14px}
+  .a-chipwrap.a-c3{display:none}
+  .a-chip{min-width:0;padding:7px 18px 7px 7px;gap:10px;white-space:normal}
+  .a-chip .a-ic{width:36px;height:36px}
+  .a-chip .a-ic svg{width:18px;height:18px}
+  .a-chip b{font-size:14px}.a-chip small{font-size:12px}
+}
+
+@media (prefers-reduced-transparency:reduce){
+  .a-chip,.a-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}
+  .a-pillwhite{opacity:1!important}
+}
