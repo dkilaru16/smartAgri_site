@@ -7,8 +7,16 @@ import { Glance, Export, Products, Book } from './sections/goods.jsx'
 import { Pricing, Founder, Buyers, Contact, Footer } from './sections/close.jsx'
 
 const initialLang = () => {
-  try { const s = localStorage.getItem('sa-lang'); if (s === 'en' || s === 'mr') return s } catch { /* storage unavailable */ }
-  return 'mr'
+  try {
+    if (!localStorage.getItem('sa-lang-default-v2')) {
+      localStorage.setItem('sa-lang-default-v2', '1')
+      localStorage.setItem('sa-lang', 'en')
+      return 'en'
+    }
+    const s = localStorage.getItem('sa-lang')
+    if (s === 'en' || s === 'mr') return s
+  } catch { /* storage unavailable */ }
+  return 'en'
 }
 
 export default function App() {
@@ -24,7 +32,7 @@ export default function App() {
       <Statement />
       <Intro />
       <Story />
-        <Glance />
+      <Glance />
       <Export />
       <Products />
       <Book />

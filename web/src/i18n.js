@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 
-export const LangCtx = createContext('mr')
+export const LangCtx = createContext('en')
 export const useT = () => T[useContext(LangCtx)]
 
 const en = {
