@@ -119,7 +119,7 @@ export function Route() {
       </svg>
       <span className="c-place sol" style={{ left: pctX(SOL[0]) + '%', top: pctY(SOL[1]) + '%' }}><i className="c-ring" /><i className="c-pin" /></span>
       <span className="c-place eu" style={{ left: pctX(ROT[0]) + '%', top: pctY(ROT[1]) + '%' }}><i className="c-pin" /></span>
-      <span className="c-mlbl sol" style={{ left: pctX(SOL[0]) + '%', top: pctY(SOL[1]) + '%' }}>Solapur, India</span>
+      <span className="c-mlbl sol" style={{ left: pctX(SOL[0]) + '%', top: pctY(SOL[1]) + '%' }}>India</span>
       <span className="c-mlbl eu" style={{ left: pctX(ROT[0]) + '%', top: pctY(ROT[1]) + '%' }}>Europe</span>
       <motion.span className="c-mkx" style={{ x: mx, opacity: fade }}><motion.span className="c-mky" style={{ y: my }}>
         <i className="c-ship"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c4143c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 14h18l-2.6 5.2a1.5 1.5 0 0 1-1.3.8H6.9a1.5 1.5 0 0 1-1.3-.8z" /><path d="M6 14V9h5v5M11 14V6h5v8M16 14v-3h3v3" /></svg></i>
