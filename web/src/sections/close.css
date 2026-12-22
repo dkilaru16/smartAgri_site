@@ -106,6 +106,7 @@ input.c-range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(196,20,6
 .c-links a::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1.5px;border-radius:1px;background:currentColor;
   transform:scaleX(0);transform-origin:0 50%;transition:transform 260ms var(--ease-out)}
 .c-addr{display:block;margin-top:8px;line-height:1.5}
+.c-priv{display:inline-block;padding:12px 0;margin-left:14px;text-decoration:underline;text-underline-offset:3px;color:inherit}
 @media (hover:hover) and (pointer:fine){
   .c-links a{min-height:34px}
   .c-links a::after{bottom:7px}

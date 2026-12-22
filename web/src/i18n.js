@@ -74,7 +74,7 @@ const en = {
     opts: ['SmartAgri AI app', 'Export', 'SmartCover', 'pH program', 'Book', 'Buyer enquiry'],
     ready: 'Your message is ready.', open: 'Open WhatsApp',
   },
-  foot: { tag: 'AI and export for pomegranate farmers.', place: 'Pandharpur, Solapur.', p: 'Products', s: 'Services', c: 'Contact', app: 'SmartAgri AI', ph: 'pH Program', book: 'Book', exp: 'Residue‑free export', buyers: 'For Buyers', price: 'Pricing', rights: 'All rights reserved.' },
+  foot: { tag: 'AI and export for pomegranate farmers.', place: 'Pandharpur, Solapur.', p: 'Products', s: 'Services', c: 'Contact', app: 'SmartAgri AI', ph: 'pH Program', book: 'Book', exp: 'Residue‑free export', buyers: 'For Buyers', price: 'Pricing', rights: 'All rights reserved.', privacy: 'Privacy Policy' },
   screens: {
     diag: ['Diagnosis', 'Likely problem · 92% match', 'Bacterial blight', 'See treatment plan'],
     spray: ['Spray plan', 'Mrig bahar', ['M', 'T', 'W', 'T', 'F', 'S', 'S'], 'Today · Flowering stage', 'Fungicide + micronutrient', 'Rain expected Thursday', 'Delay', 'Next spray', 'Sat 13'],
@@ -156,7 +156,7 @@ const mr = {
     opts: ['SmartAgri AI ॲप', 'एक्सपोर्ट', 'SmartCover', 'pH कार्यक्रम', 'पुस्तक', 'खरेदीदार चौकशी'],
     ready: 'तुमचा संदेश तयार आहे.', open: 'WhatsApp उघडा',
   },
-  foot: { tag: 'डाळिंब उत्पादकांसाठी AI आणि एक्सपोर्ट.', place: 'पंढरपूर, सोलापूर.', p: 'उत्पादने', s: 'सेवा', c: 'संपर्क', app: 'SmartAgri AI', ph: 'pH कार्यक्रम', book: 'पुस्तक', exp: 'रेसिड्यू‑फ्री एक्सपोर्ट', buyers: 'For Buyers (English)', price: 'किंमत', rights: 'सर्व हक्क राखीव.' },
+  foot: { tag: 'डाळिंब उत्पादकांसाठी AI आणि एक्सपोर्ट.', place: 'पंढरपूर, सोलापूर.', p: 'उत्पादने', s: 'सेवा', c: 'संपर्क', app: 'SmartAgri AI', ph: 'pH कार्यक्रम', book: 'पुस्तक', exp: 'रेसिड्यू‑फ्री एक्सपोर्ट', buyers: 'For Buyers (English)', price: 'किंमत', rights: 'सर्व हक्क राखीव.', privacy: 'गोपनीयता धोरण' },
   screens: {
     diag: ['निदान', 'संभाव्य समस्या · ९२% जुळते', 'तेलकट डाग', 'उपचार योजना पहा'],
     spray: ['फवारणी', 'मृग बहार', ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र'], 'आज · फुलोरा अवस्था', 'बुरशीनाशक + सूक्ष्म अन्नद्रव्य', 'गुरुवारी पावसाची शक्यता', 'थांबा', 'पुढील फवारणी', 'शनि १३'],

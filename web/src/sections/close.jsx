@@ -598,7 +598,7 @@ export function Footer() {
           <Item><b>{t.s}</b><a href="#export">{t.exp}</a><a href="#buyers">{t.buyers}</a><a href="#pricing">{t.price}</a></Item>
           <Item><b>{t.c}</b><a href={WA}>WhatsApp 9923169931</a><a href="mailto:founder@thesmartagri.com">founder@thesmartagri.com</a><span className="c-addr">Plot no. 23, Mahatma Phulenagar, Karad Road, Pandharpur</span></Item>
         </Stagger>
-        <Fade className="legal" y={0}>© 2026 SmartAgri. {t.rights}</Fade>
+        <Fade className="legal" y={0}>© 2026 SmartAgri. {t.rights} <a className="c-priv" href="/privacy">{t.privacy}</a></Fade>
       </div>
     </motion.footer>
   )
